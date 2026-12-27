@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Indigo kana</title>
+<meta name="claude:search" content="A hiragana trainer that teaches each character as a small machine: every stroke has a job, voiced sounds come from switches, and lookalikes are overlaid to show the one difference. People practise by listening, choosing, typing, drawing and building words. The map of characters takes on deeper indigo as recall gets stronger. A Japanese kana learning app with spaced repetition, similar to flashcards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Noto+Sans+JP:wght@500&family=Shippori+Mincho:wght@500&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1628);--ink:light-dark(#101c33,#e9f0f8);--soft:light-dark(#4b5b74,#a9b9d0);--line:light-dark(#c9d5e0,#2c3c58);--pan:light-dark(#edf4f7,#16223a);--band:light-dark(#1b3f78,#14305f);--acc:light-dark(#c4265a,#ff7a9f);--btn:light-dark(#c4265a,#cf2f64);
+--l0:light-dark(#fff,#131f36);--l1:light-dark(#d9ebf1,#1d3854);--l2:light-dark(#aad3df,#205478);--l3:light-dark(#69aec6,#2872a0);--l4:light-dark(#2f7ba6,#3e95c6);--l5:light-dark(#1f5590,#74bde2);--l6:light-dark(#132c62,#b8e2f6);
+--p0:light-dark(#c4265a,#ff7a9f);--p1:light-dark(#1f5fae,#7db8f5);--p2:light-dark(#0c7c62,#54d0ae);--p3:light-dark(#a05a00,#f0b255);--p4:light-dark(#7a3fb0,#c79bf5);--p5:light-dark(#4b5b74,#a9b9d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}h1{font-size:clamp(28px,5vw,40px)}h2{font-size:26px}h3{font-size:19px}p{margin:.5em 0;max-width:66ch}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}.sm{font-size:14px;color:var(--soft)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 18px;cursor:pointer;font-weight:700}
+button:hover{border-color:currentColor}button.go{background:var(--btn);border-color:var(--btn);color:#fff}button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.jp{font-family:"Klee One","Zen Maru Gothic",sans-serif;font-weight:600}
+.spk{display:inline-grid;place-items:center;width:48px;padding:0}.spk svg{width:24px;height:24px;fill:currentColor}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff}header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-block:10px}
+header b{font-size:19px}nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#fff;text-decoration:none;padding:9px 11px;border-radius:10px;min-height:44px;font-size:15px}nav a[aria-current]{background:#fff;color:#1b3f78;font-weight:700}
+@media(max-width:600px){header .w{padding-block:8px 6px}nav{width:100%;justify-content:space-between;margin-inline:-6px;width:calc(100% + 12px)}nav a{padding:9px 6px;font-size:14px}}main{padding-bottom:56px}.top{background:var(--band);color:#fff;padding-block:18px 26px}.top p{color:#dbe8f6}.top .plan{font-size:18px;color:#fff}
+.top button:not(.go){background:transparent;border-color:#8fb0d8}.top :focus-visible{outline-color:#fff}
+.map{display:grid;gap:6px;grid-template-columns:30px repeat(5,minmax(0,1fr));margin-top:16px}
+.map>*{border-radius:10px}.map i{font-style:normal;color:var(--soft);display:grid;place-items:center;font-weight:700}
+.map button{padding:0;min-height:58px;border-width:1.5px;font-size:30px;line-height:1.1;position:relative}.map button.lab{min-height:0;border-color:transparent;font-size:16px;font-family:inherit;color:var(--soft);background:none}
+.map small{display:block;font:500 13px/1 "Zen Maru Gothic",sans-serif}
+.map .due::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:9px;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+@media(min-width:680px){.map.wide{grid-template-columns:30px repeat(var(--n),minmax(0,1fr));grid-template-rows:auto repeat(5,auto);grid-auto-flow:column}}
+.s0{background:var(--l0)}.s1{background:var(--l1)}.s2{background:var(--l2)}.s3{background:var(--l3)}.s4{background:var(--l4)}.s5{background:var(--l5)}.s6{background:var(--l6)}
+.s1,.s2,.s3{color:light-dark(#101c33,#fff)}.s4,.s5,.s6{color:light-dark(#fff,#0d1628)}.map button[class*=s]:not(.s0){border-color:transparent}
+.key{display:flex;gap:0;align-items:center;margin:16px 0 0;font-size:14px;color:var(--soft)}.key span{width:26px;height:18px;border:1px solid var(--line);margin-right:-1px}.key b{font-weight:500;margin-inline:0 10px}.key b:last-child{margin-inline:10px 0}
+.pad{display:block;width:100%;max-width:340px;aspect-ratio:1;background:var(--bg);border:2px solid var(--line);border-radius:14px}
+.pad .g{stroke:var(--line);stroke-width:.6;stroke-dasharray:2.5 2.5}.pad path,.pad polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:6.5}
+.draw{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.two{display:grid;gap:24px;margin-top:22px}@media(min-width:680px){.two{grid-template-columns:340px minmax(0,1fr);gap:36px}}
+.parts{list-style:none;margin:12px 0;padding:0}.parts button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-color:transparent;font-weight:500;padding:6px 8px}
+.parts b{flex:none;width:30px;height:30px;border-radius:30px;display:grid;place-items:center;color:var(--bg)}
+.card{background:var(--pan);border-radius:16px;padding:18px 20px;margin-top:18px}.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+textarea,input[type=text]{width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px}
+</style>
+<header><div class="w"><b>Indigo kana</b><nav id="nav"></nav></div></header>
+<main id="v"></main>
+<style>
+.ses{max-width:680px;margin:auto;padding:18px 16px}.dots{display:flex;flex-wrap:wrap;gap:5px;flex:1}.dots i{width:12px;height:12px;border-radius:12px;border:2px solid var(--l4)}.dots i.d{background:var(--l4)}.dots i.c{border-color:var(--acc);background:var(--acc)}
+.q{text-align:center;margin-top:22px}.q p{margin-inline:auto}.q .big{font-size:150px;line-height:1.15}.q .pad{margin:14px auto}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin:18px auto}.ch button{min-height:72px;font-size:22px}.ch .jp{font-size:46px;min-height:96px}
+.ch .yes{border-color:var(--p2);box-shadow:inset 0 0 0 2px var(--p2)}.ch .was{border-style:dashed;border-color:var(--soft)}.ch button:disabled{opacity:1}
+.fb{background:var(--pan);border-radius:16px;padding:18px 20px;margin:18px auto;max-width:520px;text-align:left}.fb p:first-child{margin-top:0;font-size:19px;font-weight:700}
+.til{justify-content:center;margin:14px 0}.til button{font-size:34px;min-width:62px;min-height:66px;padding:0 8px}.slot{min-height:72px;border-bottom:2px solid var(--line)}
+.pairs button{font-size:22px;padding:6px 14px}.ov{position:relative;max-width:340px}.ov svg+svg{position:absolute;inset:0;background:none;border-color:transparent}
+input[type=range]{width:100%;max-width:340px;height:44px;accent-color:var(--acc)}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px;max-width:560px}.sw button{font-size:34px;padding:8px 0}.sw small{display:block;font:500 15px "Zen Maru Gothic",sans-serif}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:16px}.wl button{text-align:left;font-size:25px;padding:10px 14px}.wl small{display:block;font:500 14px/1.4 "Zen Maru Gothic",sans-serif;min-height:20px}
+.font{display:flex;gap:10px;flex-wrap:wrap}.font div{flex:1 1 90px;text-align:center;font-size:58px;line-height:1.2;border:1.5px solid var(--line);border-radius:12px;padding:8px}.font small{display:block;font:500 13px/1.3 "Zen Maru Gothic",sans-serif}
+.set label{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);max-width:620px}.set select{min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}.set input{width:26px;height:26px;accent-color:var(--acc);flex:none}
+</style>
+<script>
+{
+const D=/*DATA*/0;
+const $=s=>document.querySelector(s),V=$('#v'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- the system ---------- */
+const ROW=[['–','あいうえお'],['k','かきくけこ'],['s','さしすせそ'],['t','たちつてと'],['n','なにぬねの'],['h','はひふへほ'],['m','まみむめも'],['y','や ゆ よ'],['r','らりるれろ'],['w','わ   を'],['n','ん    ']];
+const ROV=[['g','がぎぐげご'],['z','ざじずぜぞ'],['d','だぢづでど'],['b','ばびぶべぼ'],['p','ぱぴぷぺぽ']];
+const R={};for(const [c,r] of [...ROW,...ROV])[...r].forEach((k,i)=>{if(k!=' ')R[k]=(c=='–'?'':c)+'aiueo'[i]});
+Object.assign(R,{し:'shi',ち:'chi',つ:'tsu',ふ:'fu',じ:'ji',ぢ:'ji',づ:'zu',を:'o',ん:'n'});
+const ALT={し:'si',ち:'ti',つ:'tu',ふ:'hu',じ:'zi',ぢ:'di',づ:'du',を:'wo',ん:'nn'};
+const lab=k=>R[k]+({を:' (typed wo)',ぢ:' (typed di)',づ:' (typed du)'}[k]||'');
+const BASE=[...ROW.map(r=>r[1]).join('')].filter(k=>k!=' '),VOI=[...ROV.map(r=>r[1]).join('')],ALL=[...BASE,...VOI];
+/* hook, then one job per stroke */
+const H={
+あ:['Aah, an anchor',['the crossbar','the shaft','the rope looping round it']],
+い:['Two eels, side by side',['the long eel, tail flicking up','the short eel']],
+う:['“Ooh, my back!”',['the heavy bag','a person bent over under it']],
+え:['An energetic runner',['the head','the body leaning, then the legs']],
+お:['“Oh no!” The golf ball misses',['the flag','the pole, then the green curling round it','the ball flying off to the right']],
+か:['A karate chop',['the board, bending','the hand slicing through','a splinter flying off']],
+き:['A key',['a tooth of the key','another tooth','the shaft','the round handle']],
+く:['A cuckoo’s open beak',['the whole beak, pointing left']],
+け:['A keg on its end',['the curved left side','the lid','the right side']],
+こ:['Two koi in a pond',['the top koi','the bottom koi']],
+さ:['A salsa dancer',['both arms out','the leaning body','the skirt sweeping round']],
+し:['She has long hair',['hair falling straight, flicking up at the end']],
+す:['A swing, spinning on its rope',['the beam','the rope, with a loop twisted in it']],
+せ:['A settee, seen from the side',['the seat','the armrest','the back and the base']],
+そ:['A sewn zigzag',['one thread: zig, zag, then a curl to finish']],
+た:['It nearly spells “ta”',['the bar of a t','the stem of the t','the top of a small a','the bottom of the a']],
+ち:['A puffed-out cheek',['the eyebrow','the nose, then the fat round cheek']],
+つ:['A tsunami',['one wave, rolling over to the right']],
+て:['A T drawn without lifting the pen',['the flat top, then the curved stem']],
+と:['A toe with a splinter',['the splinter','the toe']],
+な:['A gnarly knot',['one rope','a second rope crossing it','a loose end','the loop of the knot']],
+に:['A needle and thread',['the needle','a bit of thread','another bit of thread']],
+ぬ:['Noodles',['a chopstick','the noodle, ending in a small loop']],
+ね:['Neko, the cat (it means cat)',['the scratching post','the cat, with its tail curled in a loop']],
+の:['A “No” sign',['the slash, then the circle round it']],
+は:['An H joined to a small a: “Ha”',['left leg of the H','crossbar of the H','right leg, ending in the loop of the a']],
+ひ:['He has a huge grin',['one wide smile with two cheeks']],
+ふ:['Mount Fuji',['the smoke','the middle of the mountain','the left slope','the right slope']],
+へ:['A headland',['up a short slope, down a long one']],
+ほ:['Ho ho ho, Santa',['the chimney','his hat','his beard','his body and the looped sack']],
+ま:['The mast of a ship',['the top spar','the lower spar','the mast, with rope looped at the foot']],
+み:['“Who’s 21?” “Me!”',['the 2','the 1']],
+む:['Moo',['the horns','the face with its nose ring, and the long jaw','one ear']],
+め:['A medal',['the ribbon','the round medal']],
+も:['More worms on the hook',['the fish hook','one worm','one more worm']],
+や:['A yak',['the big curved horn','the little horn','the long nose']],
+ゆ:['A U-turn',['the road curling right round','the straight road crossing it']],
+よ:['A yo-yo',['your finger','the string, with the yo-yo looped at the bottom']],
+ら:['A rabbit',['the ears, laid flat','the back, then the round tummy']],
+り:['Two reeds',['the short reed','the tall reed']],
+る:['A route that ends at a roundabout',['the winding route, then the little loop']],
+れ:['Ready to run',['a post','someone leaning on it, kicking a leg out behind']],
+ろ:['An open road',['the winding road, with no roundabout']],
+わ:['A wagon',['the post','the wagon, with its big wheel curling inwards']],
+を:['“Oh!” Slipping into a puddle',['arms thrown out','the legs skidding','the puddle']],
+ん:['The end: a fancy letter n',['one line, shaped like a handwritten n']]};
+const ORI={};'あ安い以う宇え衣お於か加き幾く久け計こ己さ左し之す寸せ世そ曽た太ち知つ川て天と止な奈に仁ぬ奴ね祢の乃は波ひ比ふ不へ部ほ保ま末み美む武め女も毛や也ゆ由よ与ら良り利る留れ礼ろ呂わ和を遠ん无'.replace(/(.)(.)/gu,(m,a,b)=>ORI[a]=b);
+const DEV={};['か','さ','た','は'].forEach((r,i)=>{const b=ROW[[1,2,3,5][i]][1];[...ROV[i][1]].forEach((k,j)=>DEV[k]=[b[j],'゛']);if(r=='は')[...ROV[4][1]].forEach((k,j)=>DEV[k]=[b[j],'゜'])});
+const parts=k=>DEV[k]?[...H[DEV[k][0]][1],...(DEV[k][1]=='゛'?['a tick: voice on','a second tick']:['a small circle: makes it p'])]:H[k][1];
+const hook=k=>DEV[k]?`${DEV[k][0]} with a switch on`:H[k][0];
+const SAY={
+あ:'Open “a”, short. A Scottish “cat” vowel is very close.',い:'“ee” as in “eel”, but short.',う:'“oo”, but with relaxed lips. Don’t round them.',え:'“e” as in a Scottish “day”: one steady sound that doesn’t slide.',お:'“o” as in a Scottish “go”: one steady sound that doesn’t slide.',
+し:'“she”, never “see”.',ち:'“chee”, never “tee”.',つ:'“ts” as at the end of “cats”, then a short “oo”. The t matters.',ふ:'Blow softly between both lips, as if cooling soup. Your teeth don’t touch your lip.',ひ:'Like the start of “huge”.',
+ん:'A hum that takes a full beat of its own. Before p, b and m it sounds like m.',を:'Said exactly like お. It’s only used to mark the object of a sentence.',は:'“ha”. When it marks the topic of a sentence it’s said “wa”, as in わたしは.',へ:'“he” as in “hay”, cut short. When it means “towards” it’s said “e”.',
+じ:'“jee”.',ぢ:'Said the same as じ. It’s rare.',づ:'Said the same as ず. It’s rare.',ず:'“zoo”, short, with relaxed lips.'};
+const say=k=>SAY[k]||(('らりるれろ'.includes(k)?'One quick tap of the tongue, like a Scottish r in “arrow”. Not an English l, and not a long roll. ':'')+`One short beat. The vowel is the same as ${'あいうえお'['aiueo'.indexOf(R[k].slice(-1))]}.`);
+const PR={き:'In print, the curve at the bottom is often joined to the line above. By hand there’s a gap.',さ:'In print, the bottom curve is often joined on. By hand there’s a gap.',ふ:'Print often joins the middle into one line.',り:'Print sometimes joins the two strokes.',そ:'Some fonts split the top into two strokes.',ゆ:'Some fonts leave a gap in the loop.'};
+const TW=[['さ','き','さ has one bar. き has two.'],['さ','ち','The bottom curve of さ bulges left. The belly of ち bulges right.'],['は','ほ','ほ has an extra bar on top, and its upright doesn’t poke through it.'],['は','け','は ends in a loop. け has no loop.'],['ま','ほ','ほ has a separate line on the left. ま doesn’t, and its upright pokes out of the top.'],['ぬ','め','ぬ ends in a small loop. め just stops.'],['ね','れ','ね ends in a loop. れ kicks out to the right.'],['ね','わ','ね ends in a loop. わ curls inwards and stops.'],['れ','わ','れ kicks out to the right. わ curls inwards.'],['る','ろ','る ends in a loop. ろ is left open.'],['い','り','い has its long stroke on the left. り has its long stroke on the right.'],['こ','に','に is こ with a tall line on the left.'],['た','な','The right side of た is two short lines. In な it’s a dot and a loop.'],['あ','お','お has a loose dot at the top right. あ has a third stroke that crosses right through it.'],['う','ら','ら drops straight down before it curves. う curves straight away.'],['す','む','む has a loose dot, and a tail that sweeps right. す drops straight down.'],['し','つ','し starts by going down. つ starts by going across.'],['く','へ','く points left. へ points up.'],['ま','も','ま ends in a loop. も is a hook, open at the bottom right.'],['ち','ら','ち has a full bar crossing its upright. ら has a small dot that doesn’t touch.']];
+const twin=(a,b)=>TW.find(t=>t.includes(a)&&t.includes(b)),twinsOf=k=>TW.filter(t=>t.includes(k)).map(t=>t[0]==k?t[1]:t[0]);
+/* ---------- memory ---------- */
+const DAY=864e5,GAP=[0,.007,1,3,7,16,35],KEY='indigo-kana-v1';
+const LV=['not met yet','just met','back tomorrow','holding for days','holding for a week','holding for weeks','solid'];
+let st={c:{},h:{},x:{},o:{n:2,draw:true,auto:true,rom:false,voice:'built'},ot:0,rt:0};
+const merge=o=>{if(!o||typeof o!='object')return;const rt=Math.max(st.rt||0,o.rt||0);
+ for(const f of['c','h'])for(const k of ALL){const a=st[f][k],b=o[f]?.[k];let r=!a?b:!b?a:(b.l>a.l?b:a);if(r&&r.l<rt)r=null;if(r)st[f][k]={...r};else delete st[f][k]}
+ for(const k in o.x||{})st.x[k]=Math.max(st.x[k]||0,+o.x[k]||0);if((o.ot||0)>st.ot){Object.assign(st.o,o.o);st.ot=o.ot}st.rt=rt};
+try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let ref=null,tm=0,sync='Saved in this browser.';
+const push=()=>{clearTimeout(tm);tm=0;if(ref)ref.set(JSON.parse(JSON.stringify(st))).then(()=>sync='Saved to your account, so it follows you between devices.',()=>sync='Saved in this browser. Couldn’t reach your account just now.')};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}if(ref&&!tm)tm=setTimeout(push,1500)};
+addEventListener('pagehide',()=>tm&&push());
+(async()=>{try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const r=db.doc('data/users/'+id+'/progress'),s=await r.get();if(s.exists)merge(s.data());else if(s.metadata?.fromCache)return;ref=r;save();if(!S&&!mark&&['map','settings'].includes(view()))draw()}catch{}})();
+const lv=k=>st.c[k]?.s||0,due=()=>ALL.filter(k=>lv(k)&&st.c[k].d<=Date.now()).sort((a,b)=>st.c[a].d-st.c[b].d);
+const setS=(k,s,d)=>{const c=st.c[k]||{n:0,ok:0};st.c[k]={...c,s,d,l:Date.now()};save()};
+const fresh=()=>(BASE.some(k=>!lv(k))?BASE:VOI).filter(k=>!lv(k));
+function grade(k,r){const c=st.c[k]||{s:1,d:0,n:0,ok:0},t=Date.now();c.n++;if(r=='ok'){c.ok++;if(c.d<=t){c.s=Math.min(6,Math.max(1,c.s)+1);c.d=t+GAP[c.s]*DAY-(c.s>1?4*36e5:0)}}else if(r=='no'){c.s=Math.max(1,c.s-1);c.d=t+6e5}c.l=t;st.c[k]=c;save()}
+/* ---------- sound: built-in clips, made from exact Japanese syllables ---------- */
+let ac,buf,src,raw=fetch('sounds.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>null),dec;
+const jv=()=>self.speechSynthesis?speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang)):null;
+const kata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+function speak(id,quick){const one=!id.startsWith('w:');let t=id.replace('w:','');if(one)t=kata({を:'お',ぢ:'じ',づ:'ず'}[t]||t);else t=D.words.find(w=>w[0]==t)?.[1]||t;
+ const v=jv();if(!v)return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u);return true}
+async function play(id){if(st.o.voice=='device'&&speak(id))return;
+ try{ac=ac||new (self.AudioContext||webkitAudioContext)();ac.resume();if(!buf){dec=dec||raw.then(b=>b&&ac.decodeAudioData(b));buf=await dec}if(!buf)throw 0;src?.stop();src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);const [a,d]=D.idx[id];src.start(0,a-.01,d+.05)}catch{speak(id)}}
+const auto=id=>st.o.auto&&play(id);
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const spk=(id,t='Hear it')=>`<button class="spk" data-a="play" data-k="${id}" aria-label="${t}" title="${t}">${SPK}</button>`;
+/* ---------- drawing characters ---------- */
+const GR='<path class="g" d="M54.5 3V106M3 54.5H106"/>',PC=i=>`var(--p${i%6})`;
+const glyph=(k,o={})=>`<svg class="pad" viewBox="0 0 109 109" role="img" aria-label="${k}" ${o.id?`id="${o.id}"`:''}>${GR}${D.strokes[k].map((d,i)=>`<path data-i="${i}" d="${d}" style="stroke:${o.col||PC(i)}"/>`).join('')}</svg>`;
+function animate(svg){if(!svg)return;let t=150;for(const p of svg.querySelectorAll('[data-i]')){const L=p.getTotalLength(),m=250+L*7;p.getAnimations?.().forEach(a=>a.cancel());if(!still())p.animate([{strokeDasharray:L+' 300',strokeDashoffset:L,opacity:0},{opacity:1,offset:.02},{strokeDasharray:L+' 300',strokeDashoffset:0,opacity:1}],{duration:m,delay:t,fill:'backwards',easing:'ease-in-out'});t+=m+180}}
+const samp=(pts,n=24)=>{const l=[0];for(let i=1;i<pts.length;i++)l.push(l[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const T=l.at(-1),o=[];let j=1;for(let i=0;i<n;i++){const s=T*i/(n-1);while(j<pts.length-1&&l[j]<s)j++;const f=(s-l[j-1])/((l[j]-l[j-1])||1);o.push([0,1].map(a=>pts[j-1][a]+(pts[j][a]-pts[j-1][a])*f))}return{p:o,T}};
+function cmp(u,r){const mid=p=>[0,1].map(a=>p.reduce((s,q)=>s+q[a],0)/p.length),a=mid(u.p),b=mid(r.p),off=Math.hypot(a[0]-b[0],a[1]-b[1]);const f=q=>q.reduce((s,p,i)=>s+Math.hypot(p[0]-a[0]-r.p[i][0]+b[0],p[1]-a[1]-r.p[i][1]+b[1]),0)/q.length;return{off,d:f(u.p),rev:f([...u.p].reverse()),q:u.T/r.T}}
+function pad(host,k,guide,done){
+ host.innerHTML=`<svg class="pad draw" viewBox="0 0 109 109" aria-label="Drawing area">${GR}<g></g><polyline style="stroke:var(--ink);opacity:.55"/></svg><p class="msg" role="status"></p><div class="row" style="justify-content:center"><button data-p="hint">Show me the next stroke</button><button data-p="re">Start again</button></div>`;
+ const svg=host.querySelector('svg'),g=svg.querySelector('g'),ln=svg.querySelector('polyline'),msg=host.querySelector('.msg'),S0=D.strokes[k],N=S0.length;
+ const refs=S0.map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const T=p.getTotalLength();return samp(Array.from({length:60},(_,i)=>{const q=p.getPointAtLength(T*i/59);return[q.x,q.y]}))});
+ let i=0,miss=0,help=0,show=false,pts=null,end=false;
+ const paint=()=>{g.innerHTML=S0.map((d,j)=>j<i?`<path d="${d}" style="stroke:${PC(j)}"/>`:guide||(show&&j==i)?`<path d="${d}" style="stroke:${j==i?PC(j):'var(--line)'};opacity:${j==i?.38:.7}"/>`:'').join('')+(i<N&&(guide||show)?`<circle cx="${refs[i].p[0][0]}" cy="${refs[i].p[0][1]}" r="4" style="fill:${PC(i)}"/>`:'')};
+ const tell=t=>msg.textContent=t,ask=()=>tell(`Stroke ${i+1} of ${N}`+(guide||show?`: ${parts(k)[i]}. Start at the dot.`:'.'));
+ const at=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)/r.width*109,(e.clientY-r.top)/r.height*109]};
+ svg.onpointerdown=e=>{if(end)return;e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch{}pts=[at(e)]};
+ svg.onpointermove=e=>{if(!pts)return;for(const c of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])pts.push(at(c));ln.setAttribute('points',pts.map(p=>p.join()).join(' '))};
+ svg.onpointercancel=()=>{pts=null;ln.setAttribute('points','')};
+ svg.onpointerup=()=>{if(!pts)return;const u=samp(pts.length>1?pts:[pts[0],pts[0]]);pts=null;ln.setAttribute('points','');
+  if(u.T<4)return tell('That was only a dot. Draw it as a short line.');
+  const m=(r,x=1)=>{const c=cmp(u,r);return{...c,ok:c.d<(guide?11:13)*x&&c.off<(guide?17:27)&&c.q>.45&&c.q<2.1}},c=m(refs[i]);
+  if(c.ok&&c.d<=c.rev+1){i++;miss=0;show=false;paint();if(i==N){end=true;host.querySelector('.row').hidden=true;tell(help?`Done, with ${help} ${help==1?'hint':'hints'}.`:'Done.');done?.(help)}else ask();return}
+  miss++;const o=refs.findIndex((r,j)=>j>i&&m(r).ok&&cmp(u,r).d<c.d-2);
+  let t=c.rev<13&&c.rev<c.d-1&&c.off<27?'Right line, but start from the other end.':o>0?`That looks like stroke ${o+1}. Stroke ${i+1} comes first.`:c.ok||c.d<13?(c.q<=.45?'Right shape. Make it longer.':c.q>=2.1?'Right shape. Make it shorter.':'Right shape, wrong place in the square.'):'Not that shape yet.';
+  if(miss>=2&&!show&&!guide){show=true;help++;paint();t+=' Here’s the line to follow.'}else t+=' Have another go.';tell(t)};
+ host.querySelector('[data-p=hint]').onclick=()=>{if(!show){show=true;if(!guide)help++}paint();ask()};host.querySelector('[data-p=hint]').hidden=guide;
+ host.querySelector('[data-p=re]').onclick=()=>{i=0;miss=0;show=false;paint();ask()};paint();ask()}
+/* ---------- screens ---------- */
+const NAV=[['map','Map'],['twins','Lookalikes'],['switches','Switches'],['words','Words'],['settings','Settings']];
+let S=null,mark=false,pair=0,swr=0,swm=0,yb='き',cur=null,all=false;
+const view=()=>{const h=location.hash.slice(1);return h.startsWith('kana-')||NAV.some(n=>n[0]==h)?h:'map'};
+const idOf=k=>'kana-'+ALL.indexOf(k);
+function mapOf(rows,first){const c=[];c.push('<i></i>',...[...'aiueo'].map(v=>`<i>${v}</i>`));for(const [l,r] of rows){c.push(mark?`<button class="lab" data-a="mrow" data-k="${r}" aria-label="Mark the whole row">${l}</button>`:`<i>${l}</i>`);for(const k of r)c.push(k==' '?'<i></i>':`<button class="jp s${lv(k)}${!mark&&lv(k)&&st.c[k].d<=Date.now()?' due':''}" data-a="${mark?'mk':'kana'}" data-k="${k}" ${mark?`aria-pressed="${!!lv(k)}"`:''} aria-label="${k} ${R[k]}, ${LV[lv(k)]}">${k}${st.o.rom?`<small>${R[k]}</small>`:''}</button>`)}return `<div class="map wide" style="--n:${rows.length}">${c.join('')}</div>`}
+const readable=()=>D.words.filter(w=>[...w[0]].every(k=>lv(k)));
+const PG={
+map(){const q=due().length,nw=Math.min(+st.o.n,fresh().length),r=Math.min(q,8),n0=q>16?0:nw,met=ALL.filter(lv).length;
+ const plan=r||n0?`Next practice: ${[r?`${r} to recall`:'',n0?`${n0} new`:''].filter(Boolean).join(', ')}, then a word.`:'Nothing is due. Extra practice is there if you want it.';
+ V.innerHTML=`<div class="top"><div class="w">${mark?`<h1>Tap the ones you already know</h1><p>Go with a rough guess. You’ll be asked about each one once, so anything shaky sorts itself out. Tap a letter at the edge to mark its whole set.</p><div class="row"><button class="go" data-a="mdone">Done</button></div>`:`<h1>${met?`${met} of ${ALL.length} characters met`:'Your hiragana map'}</h1><p class="plan">${plan}</p>${q>8?`<p>${q} are ready in total. They wait for you, in groups of 8.</p>`:''}<div class="row"><button class="go" data-a="start">${r||n0?'Start practice':'Extra practice'}</button><button data-a="mark">Mark the ones I already know</button></div>`}</div></div>
+ <div class="w">${mapOf(ROW)}<div class="key"><b>New</b>${[0,1,2,3,4,5,6].map(i=>`<span class="s${i}"></span>`).join('')}<b>Solid</b></div><p class="sm">Every sound is its row plus its column: k and i make ki. Like cloth in an indigo vat, a tile takes on more colour each time you recall it after a gap. A pink dot means it’s ready to recall.</p>
+ <div class="row"><button data-a="rom">${st.o.rom?'Hide':'Show'} the sounds</button></div><h2 style="margin-top:34px">The same characters with a switch on</h2><p>Two ticks or a small circle change the sound in a fixed way. <a href="#switches" style="color:inherit">See how the switches work.</a></p>${mapOf(ROV)}</div>`},
+twins(){const [a,b,t]=TW[pair],ord=TW.map((p,i)=>[i,st.x[p[0]+p[1]]||0]).sort((x,y)=>y[1]-x[1]);
+ V.innerHTML=`<div class="w"><h1 style="margin-top:24px">Lookalikes</h1><p>Each pair has one real difference. Slide between the two and watch what changes.${ord[0][1]?' The pairs you’ve mixed up come first.':''}</p><div class="row pairs">${ord.map(([i,n])=>`<button class="jp${i==pair?' on':''}" data-a="pair" data-k="${i}" aria-label="${TW[i][0]} and ${TW[i][1]}${n?', mixed up before':''}">${TW[i][0]} ${TW[i][1]}</button>`).join('')}</div>
+ <div class="two"><div><div class="ov">${glyph(a,{col:'var(--p0)',id:'ga'})}${glyph(b,{col:'var(--p1)',id:'gb'})}</div><input type="range" id="mix" min="0" max="100" value="50" aria-label="Fade from ${a} to ${b}"><div class="row" style="justify-content:space-between;max-width:340px"><span style="color:var(--p0)">${a} ${R[a]}</span><span style="color:var(--p1)">${b} ${R[b]}</span></div></div>
+ <div><h2>${t}</h2><p style="color:var(--p0)"><b>${a}</b> ${H[a][0]}</p><p style="color:var(--p1)"><b>${b}</b> ${H[b][0]}</p><div class="row"><button data-a="play" data-k="${a}">Hear ${a}</button><button data-a="play" data-k="${b}">Hear ${b}</button><button class="go" data-a="ptest">Test me on this pair</button></div></div></div></div>`;
+ const f=()=>{const x=+$('#mix').value/100,o=(id,v)=>$('#'+id).querySelectorAll('[data-i]').forEach(p=>p.style.opacity=v);o('ga',Math.min(1,2-2*x));o('gb',Math.min(1,2*x))};$('#mix').oninput=f;f()},
+switches(){const G=[['か','k','g',1],['さ','s','z',2],['た','t','d',3],['は','h','b',5]],g=G[swr],h=swr==3;if(swm==2&&!h)swm=1;const row=swm==0?ROW[g[3]][1]:swm==2?ROV[4][1]:ROV[swr][1];
+ V.innerHTML=`<div class="w"><h1 style="margin-top:24px">Switches</h1><p>You don’t need to learn over 100 characters. You need 46, plus three switches.</p>
+ <div class="card"><h2>Switch 1: voice on, or pop</h2><p>Put your fingers on your throat and say “sss”, then “zzz”. Your mouth stays put and only the buzz changes. Two ticks ゛ add that buzz. The small circle ゜ only works on the h row, and turns it into p.</p>
+ <div class="row">${G.map((x,i)=>`<button class="${i==swr?'on':''}" data-a="swr" data-k="${i}">${x[1]} row</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px">${[['Off: '+g[1],0],['゛ on: '+g[2],1],...(h?[['゜ on: p',2]]:[])].map(([t,i])=>`<button class="${i==swm?'go':''}" aria-pressed="${i==swm}" data-a="swm" data-k="${i}">${t}</button>`).join('')}</div>
+ <div class="sw">${[...row].map(k=>`<button class="jp" data-a="play" data-k="${k}">${k}<small>${R[k]}</small></button>`).join('')}</div>
+ <p class="sm">${swr==2&&swm?'ぢ and づ are the odd ones out: they sound the same as じ and ず, and they’re rare.':swr==1?'し breaks the row pattern (shi, not si), so じ is ji, not zi.':swr==3?'The h row turning into b looks odd, but it’s completely regular.':'Tap a character to hear it.'}</p></div>
+ <div class="card"><h2>Switch 2: a small や, ゆ or よ</h2><p>Take a character ending in “i”, then add a half-size ゃ, ゅ or ょ. The “i” disappears and the two become one beat. A full-size や would be two beats.</p>
+ <div class="row pairs">${[...'きしちにひみりぎじびぴ'].map(k=>`<button class="jp${k==yb?' on':''}" data-a="yb" data-k="${k}">${k}</button>`).join('')}</div>
+ <div class="sw" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['ゃ','ゅ','ょ'].map((y,i)=>{const r=R[yb].slice(0,-1);return `<button class="jp" data-a="play" data-k="${yb+y}">${yb+y}<small>${r+(/sh|ch|j/.test(r)?'':'y')+'auo'[i]}</small></button>`}).join('')}</div></div>
+ <div class="card"><h2>Switch 3: a silent beat, or a longer one</h2><p>A small っ is a beat of silence before the next sound. An extra vowel makes the sound last two beats. Both change the meaning.</p>
+ <div class="wl">${[['きて','kite: come here'],['きって','kitte: postage stamp'],['おばさん','obasan: aunt'],['おばあさん','obaasan: grandmother']].map(w=>`<button class="jp" data-a="play" data-k="w:${w[0]}">${w[0]}<small>${w[1]}</small></button>`).join('')}</div><p class="sm">Two long vowels are spelled in a way you might not expect: long “o” is usually おう, and long “e” is usually えい.</p></div></div>`},
+words(){const r=readable(),L=all?D.words:r;V.innerHTML=`<div class="w"><h1 style="margin-top:24px">${r.length?`You can read ${r.length} of these ${D.words.length} words`:'Real words, once you’ve met their characters'}</h1><p>Read it first, then tap to hear it and see the meaning. The i and u sounds are often whispered: すき comes out closer to “ski”.</p><div class="row">${r.length>3?'<button class="go" data-a="wtest">Practise words</button>':''}<button data-a="all">${all?'Only words I can read':'Show every word'}</button></div><div class="wl">${L.map(w=>`<button class="jp" data-a="word" data-k="${w[0]}">${w[0]}<small></small></button>`).join('')}</div>${L.length?'':'<p class="card">Meet the first row (あいうえお) and four words open up straight away: love, house, above and blue.</p>'}</div>`},
+settings(){const o=st.o;V.innerHTML=`<div class="w set"><h1 style="margin-top:24px">Settings</h1><label for="o-n">New characters in each practice<select id="o-n">${[0,1,2,3,5].map(n=>`<option ${n==o.n?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label for="o-draw">Include drawing<input type="checkbox" id="o-draw" ${o.draw?'checked':''}></label><label for="o-auto">Play sounds automatically<input type="checkbox" id="o-auto" ${o.auto?'checked':''}></label>
+ <label for="o-voice">Voice<select id="o-voice"><option value="built">Built in (checked sounds)</option><option value="device" ${o.voice=='device'?'selected':''}>This device’s Japanese voice</option></select></label><p class="sm">${jv()?'This device has a Japanese voice. It may sound more natural.':'No Japanese voice found on this device yet, so the built-in one is used either way.'}</p><div class="row"><button data-a="play" data-k="w:さくら">Try the voice</button></div>
+ <h2 style="margin-top:32px">Your progress</h2><p>${sync}</p><div class="row"><button data-a="ask">Start over</button><button data-a="wipe" id="wipe" hidden>Yes, clear everything</button></div>
+ <p class="sm" style="margin-top:32px">Stroke shapes and order: <a style="color:inherit" href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, CC BY-SA 3.0, simplified here. Voice: HTS voice <a style="color:inherit" href="https://github.com/icn-lab/htsvoice-tohoku-f01">tohoku-f01</a>, Tohoku University, CC BY 4.0, rendered with Open JTalk.</p></div>`;
+ for(const [i,f] of [['n',e=>+e.value],['draw',e=>e.checked],['auto',e=>e.checked],['voice',e=>e.value]])$('#o-'+i).onchange=e=>{o[i]=f(e.target);st.ot=Date.now();save()}},
+kana(k){const c=st.c[k],tw=twinsOf(k),ws=D.words.filter(w=>w[0].includes(k)).slice(0,4);
+ V.innerHTML=`<div class="w"><div class="two"><div>${glyph(k,{id:'G'})}<div class="row" style="margin-top:12px">${spk(k)}<button data-a="anim">Replay strokes</button><button data-a="try">Draw it</button></div><div id="dp" style="text-align:center;margin-top:14px"></div></div>
+ <div><h1>${k} is ${R[k]}</h1><p>${say(k)}</p><h2 style="margin-top:20px">${hook(k)}</h2>${partList(k)}
+ <label for="own"><b>Your own version</b> <span class="sm">The odder the better. It’s what you’ll be shown when you get stuck.</span></label><textarea id="own" rows="2" maxlength="300" placeholder="What does it look like to you?">${esc(st.h[k]?.x||'')}</textarea>
+ ${tw.length?`<h3 style="margin-top:22px">Easy to mix up with</h3><div class="row pairs" style="margin-top:8px">${tw.map(t=>`<button class="jp" data-a="topair" data-k="${TW.indexOf(twin(k,t))}">${t}</button>`).join('')}</div>`:''}
+ <h3 style="margin-top:22px">Same character, different fonts</h3>${PR[k]?`<p>${PR[k]}</p>`:''}<div class="font" style="margin-top:8px">${[['Klee One','textbook'],['Noto Sans JP','screens'],['Shippori Mincho','books']].map(f=>`<div style="font-family:'${f[0]}'">${k}<small>${f[1]}</small></div>`).join('')}</div>
+ ${ORI[k]?`<p class="sm">It began as a fast, flowing way to write the kanji ${ORI[k]}.</p>`:''}
+ ${ws.length?`<h3 style="margin-top:22px">In words</h3><div class="wl">${ws.map(w=>`<button class="jp" data-a="play" data-k="w:${w[0]}">${w[0]}<small>${w[2]}</small></button>`).join('')}</div>`:''}
+ <p class="sm">${c?.n?`Recalled ${c.ok} of ${c.n} times. `:''}Now: ${LV[lv(k)]}.</p><div class="row"><button data-a="home">Back to the map</button></div></div></div></div>`;
+ $('#own').oninput=e=>{st.h[k]={x:e.target.value,l:Date.now()};save()};animate($('#G'))}};
+const partList=k=>`<ol class="parts">${parts(k).map((p,i)=>`<li><button data-a="part" data-k="${i}"><b style="background:${PC(i)}">${i+1}</b>${p}</button></li>`).join('')}</ol>`;
+function draw(){const h=view();$('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" ${!S&&n[0]==h?'aria-current="page"':''}>${n[1]}</a>`).join('');if(S)return step();cur=null;if(h.startsWith('kana-')){cur=ALL[+h.slice(5)];if(cur)return PG.kana(cur)}(PG[h]||PG.map)()}
+const go=h=>{S=null;mark=false;if(location.hash.slice(1)==h){draw();scrollTo(0,0)}else location.hash=h};
+addEventListener('hashchange',()=>{S=null;mark=false;draw();scrollTo(0,0)});
+/* ---------- practice ---------- */
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const kindFor=k=>{const c=st.c[k],L=[['pick'],['pick'],['hear','pick'],['draw','hear'],['type','draw'],['draw','type'],['type','draw']][lv(k)];let t=L[(c?.n||0)%L.length];return t=='draw'&&!st.o.draw?'type':t};
+function wordStep(){const r=readable();if(!r.length)return[];const w=shuf(r)[0];return[{t:Math.random()<.5&&w[0].length<6?'build':'read',w}]}
+function start(){const q=due(),n=q.length>16?[]:fresh().slice(0,+st.o.n);let rev=q.slice(0,8);const Q=[];
+ if(!rev.length&&!n.length)rev=ALL.filter(lv).sort((a,b)=>lv(a)-lv(b)||st.c[a].l-st.c[b].l).slice(0,8);
+ const rs=rev.map(k=>({t:kindFor(k),k}));Q.push(...rs.splice(0,2));for(const k of n){Q.push({t:'meet',k});if(st.o.draw)Q.push({t:'trace',k});Q.push({t:'pick',k,n:3});Q.push(...rs.splice(0,2))}Q.push(...rs);for(const k of shuf(n))Q.push({t:'hear',k});
+ run(Q,true)}
+function run(Q,w){if(!Q.length)return go('settings');S={Q,i:0,ok:0,asked:0,w,met:[],from:view()};draw();scrollTo(0,0)}
+function choices(k,n,only){if(only)return shuf(only);const same=j=>R[j]==R[k],tw=twinsOf(k),easy=lv(k)<3,pool=(DEV[k]?ALL:BASE).filter(j=>j!=k&&!same(j)&&!(easy&&tw.includes(j))),kn=shuf(pool.filter(lv)),o=[k],add=j=>{if(j&&!o.includes(j)&&o.length<n&&!o.some(x=>R[x]==R[j]))o.push(j)};
+ if(!easy)shuf(tw).forEach(add);if(DEV[k]&&!easy)add(DEV[k][0]);kn.forEach(add);shuf(pool).forEach(add);return shuf(o)}
+const hint=k=>`<p>${st.h[k]?.x?`Yours: ${esc(st.h[k].x)}`:`${hook(k)}: ${parts(k).join('; ')}.`}</p>`;
+function step(){const q=S.Q[S.i];if(!q&&S.w){S.w=false;const w=wordStep();if(w.length){S.Q.push(...w);return step()}}if(!q)return fin();const k=q.k;
+ V.innerHTML=`<div class="ses"><div class="row" style="flex-wrap:nowrap"><div class="dots" role="img" aria-label="Step ${S.i+1} of ${S.Q.length}">${S.Q.map((_,i)=>`<i class="${i<S.i?'d':i==S.i?'c':''}"></i>`).join('')}</div><button data-a="stop">Finish here</button></div><div class="q" id="q"></div><div id="fb" role="status"></div></div>`;
+ const Q=$('#q'),fonts=['Klee One','Noto Sans JP','Shippori Mincho'],ff=lv(k)>3?fonts[Math.random()*3|0]:fonts[0];
+ const big=k&&`<div class="big" style="font-family:'${ff}'">${k}</div>`;
+ const next=(t,ok)=>{$('#fb').innerHTML=`<div class="fb">${t}<div class="row">${q.k?spk(q.k):spk('w:'+q.w[0])}<button class="go" data-a="next">Continue</button></div></div>`;const b=$('#fb .go');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'})};
+ const res=(r,t)=>{if(S.i==q.dn)return;q.dn=S.i;S.asked++;if(r=='ok')S.ok++;if(k&&!q.free)grade(k,r);if(r=='no'&&!q.free&&k&&(q.re||0)<2){const at=Math.min(S.Q.length,S.i+4);S.Q.splice(at,0,{t:'pick',k,n:3,re:(q.re||0)+1})}else if(r=='no'&&q.w&&!q.re)S.Q.push({t:'read',w:q.w,re:1});next(t+(r=='no'&&(k?(q.re||0)<2&&!q.free:!q.re)?'<p class="sm">It’ll come round again in a few steps.</p>':''))};
+ const wrong=(j)=>{if(j&&j!=k){const w=twin(k,j);if(w){const x=w[0]+w[1];st.x[x]=(st.x[x]||0)+1;save()}return `<p>This is ${k}, ${R[k]}. You picked ${j}, ${R[j]}.</p>${w?`<p><b>How to tell:</b> ${w[2]}</p>`:''}${hint(k)}`}return `<p>This is ${k}, ${R[k]}.</p>${hint(k)}`};
+ const pick=(ops,fmt,cls,right,cb)=>{Q.insertAdjacentHTML('beforeend',`<div class="ch">${ops.map((o,i)=>`<button class="${cls}" data-o="${i}">${fmt(o)}</button>`).join('')}</div><button data-o="x">Not sure, show me</button>`);
+  Q.onclick=e=>{const b=e.target.closest('[data-o]');if(!b||q.dn===S.i)return;const o=b.dataset.o=='x'?null:ops[b.dataset.o];Q.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o=='x')x.hidden=true;else if(ops[x.dataset.o]===right)x.classList.add('yes');else if(x==b)x.classList.add('was')});cb(o)}};
+ if(q.t=='meet'){if(!lv(k)){setS(k,1,Date.now());S.met.push(k)}Q.innerHTML=`<p>New character</p><h1>${k} is ${R[k]}</h1>${glyph(k,{id:'G'})}<div class="row" style="justify-content:center">${spk(k)}<button data-a="anim">Replay strokes</button></div><div style="max-width:420px;margin:16px auto;text-align:left"><h2>${hook(k)}</h2>${partList(k)}<p>${say(k)}</p></div><button class="go" data-a="next">Continue</button>`;animate($('#G'));auto(k)}
+ if(q.t=='trace'){Q.innerHTML=`<h2>Trace ${k}, ${R[k]}</h2><div id="dp"></div><button data-a="next" style="margin-top:12px">Skip the tracing</button>`;pad($('#dp'),k,true,()=>{play(k);Q.querySelector('[data-a=next]').hidden=true;next(`<p>That’s ${k}, ${R[k]}.</p>`)})}
+ if(q.t=='pick'){Q.innerHTML=`<h2>What sound is this?</h2>${big}`;pick(choices(k,q.n||4,q.only),o=>lab(o),'',k,o=>{auto(k);o==k?res('ok',`<p>Yes, ${k} is ${R[k]}.</p>`):res('no',wrong(o))})}
+ if(q.t=='hear'){Q.innerHTML=`<h2>Which one is ${lab(k)}?</h2><div class="row" style="justify-content:center;margin-top:14px"><button data-a="play" data-k="${k}">Hear it again</button></div>`;auto(k);pick(choices(k,4,q.only),o=>o,'jp',k,o=>o==k?res('ok',`<p>Yes, ${k} is ${R[k]}.</p>`):res('no',wrong(o)))}
+ if(q.t=='draw'){Q.innerHTML=`<h2>Draw ${lab(k)} from memory</h2><p class="sm">It doesn’t need to be neat.</p><div id="dp"></div><button data-a="next" hidden></button>`;auto(k);pad($('#dp'),k,false,h=>{play(k);h==0?res('ok',`<p>That’s ${k}, with no help.</p>`):h==1?res('mid',`<p>That’s ${k}, with one hint. Close.</p>${hint(k)}`):res('no',`<p>That’s ${k}. The hints did some of the work this time.</p>${hint(k)}`)})}
+ if(q.t=='type'){Q.innerHTML=`<h2>Type the sound</h2>${big}<form id="tf" style="max-width:280px;margin:16px auto"><input type="text" id="ty" aria-label="The sound in English letters" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="5" style="text-align:center;font-size:24px"><div class="row" style="justify-content:center;margin-top:12px"><button class="go">Check</button><button type="button" id="ns">Not sure, show me</button></div></form>`;$('#ty').focus();
+  const chk=x=>{if(q.dn===S.i)return;const a=$('#ty').value.trim().toLowerCase();if(!x&&!a)return;const r=!x&&(a==R[k]||a==ALT[k]);auto(k);$('#ty').disabled=true;$('#tf .row').hidden=true;const j=ALL.find(z=>R[z]==a);r?res('ok',`<p>Yes, ${k} is ${R[k]}.</p>`):res('no',wrong(x?null:j))};$('#tf').onsubmit=e=>{e.preventDefault();chk()};$('#ns').onclick=()=>chk(1)}
+ if(q.t=='read'){const w=q.w,ops=shuf([w,...shuf(D.words.filter(z=>z[2]!=w[2])).slice(0,2)]);Q.innerHTML=`<h2>Read the word. What does it mean?</h2><div class="row til">${[...w[0]].map(c=>`<button class="jp" data-a="play" data-k="${c}" aria-label="Hear ${c}">${c}</button>`).join('')}</div><p class="sm">Tap a character if you need its sound.</p>`;pick(ops,z=>z[2],'',w,o=>{auto('w:'+w[0]);res(o==w?'ok':'no',`<p>${w[0]} means ${w[2]}.</p>${w[1]?`<p class="sm">You’ll also see it written ${w[1]}.</p>`:''}`)});Q.querySelector('.ch').style.gridTemplateColumns='minmax(0,1fr)'}
+ if(q.t=='build'){const w=q.w,ch=[...w[0]],ti=shuf([...ch,...shuf(BASE.filter(z=>lv(z)&&!ch.includes(z))).slice(0,3)]);let put=[];auto('w:'+w[0]);
+  const pt=()=>{Q.innerHTML=`<h2>Build the word for “${w[2]}”</h2><div class="row" style="justify-content:center;margin-top:12px"><button data-a="play" data-k="w:${w[0]}">Hear the word</button></div><div class="row til slot">${put.map((i,n)=>`<button class="jp" data-r="${n}" aria-label="Take back ${ti[i]}">${ti[i]}</button>`).join('')}</div><div class="row til">${ti.map((c,i)=>`<button class="jp" data-t="${i}" ${put.includes(i)?'disabled':''}>${c}</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="go" data-c="1" ${put.length==ch.length?'':'disabled'}>Check</button><button data-c="0">Not sure, show me</button></div>`};pt();
+  Q.onclick=e=>{const b=e.target.closest('button');if(!b||q.dn===S.i||b.dataset.a)return;const {t,r,c}=b.dataset;if(t!=null){if(put.length<ch.length)put.push(+t)}else if(r!=null)put.splice(r,1);else if(c!=null){const g=c=='1'&&put.map(i=>ti[i]).join('')==w[0];auto('w:'+w[0]);res(g?'ok':'no',`<p>${g?'Yes: ':''}${w[0]} means ${w[2]}.</p>${g||c=='0'?'':`<p>You built ${put.map(i=>ti[i]).join('')}.</p>`}`);Q.querySelectorAll('.til button,[data-c]').forEach(x=>x.disabled=true);return}pt()}}}
+function fin(){const s=S,d=due().length;S=null;V.innerHTML=`<div class="ses q"><h1>That’s practice done</h1><p style="font-size:19px">${s.asked?`You recalled ${s.ok} of ${s.asked}${s.ok<s.asked?'. The rest are booked in to come back sooner':''}.`:'Nothing asked this time.'}</p>${s.met.length?`<p>New today: <span class="jp" style="font-size:30px">${s.met.join(' ')}</span></p>`:''}<p>You can now read ${readable().length} real ${readable().length==1?'word':'words'}.</p><p class="sm">${d?`${d} more are ready if you want to keep going. They’ll wait if you don’t.`:'Nothing else is due. A gap before the next go is what makes it stick.'}</p><div class="row" style="justify-content:center"><button class="go" data-a="home">Back to the map</button>${d?'<button data-a="start">Keep going</button>':''}</div></div>`}
+const A={play:k=>play(k),kana:k=>{play(k);go(idOf(k))},home:()=>go('map'),start,stop:()=>fin(),next(){S.i++;step();scrollTo(0,0)},anim:()=>animate($('#G')),
+ mark(){mark=true;draw();scrollTo(0,0)},mdone(){mark=false;draw();scrollTo(0,0)},mk(k){setS(k,lv(k)?0:2,Date.now());draw()},mrow(r){const ks=[...r].filter(k=>k!=' '),on=ks.every(lv);ks.forEach(k=>{if(on)setS(k,0,Date.now());else if(!lv(k))setS(k,2,Date.now())});draw()},
+ rom(){st.o.rom=!st.o.rom;st.ot=Date.now();save();draw()},pair(k){pair=+k;draw()},topair(k){pair=+k;go('twins')},ptest(){const [a,b]=TW[pair];run(shuf([a,a,a,b,b,b]).map((k,i)=>({t:i%2?'hear':'pick',k,only:[a,b],free:1})))},
+ swr(k){swr=+k;draw()},swm(k){swm=+k;draw()},yb(k){yb=k;draw();play(k+'ゃ')},all(){all=!all;draw()},word(k,b){play('w:'+k);const w=D.words.find(w=>w[0]==k);b.querySelector('small').textContent=w[2]+(w[1]?' '+w[1]:'')},
+ wtest(){run(shuf(readable()).slice(0,6).map((w,i)=>({t:i%2&&w[0].length<6?'build':'read',w})))},try(){pad($('#dp'),cur,false,()=>play(cur))},
+ part(i){$('#G')?.querySelectorAll('[data-i]').forEach(p=>{p.getAnimations?.().forEach(a=>a.cancel());p.style.opacity=p.dataset.i==i||p.closest('svg').dataset.f==i?1:.18});const g=$('#G');if(g.dataset.f==i){delete g.dataset.f;g.querySelectorAll('[data-i]').forEach(p=>p.style.opacity=1)}else g.dataset.f=i},
+ ask(){$('#wipe').hidden=false},wipe(){st.c={};st.h={};st.x={};st.rt=Date.now();save();go('map')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b.dataset.k,b)});
+addEventListener('keydown',e=>{if(!S||/INPUT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-4]$/.test(e.key))$(`#q [data-o="${e.key-1}"]:not(:disabled)`)?.click()});
+if(self.speechSynthesis)speechSynthesis.getVoices();
+draw();
+}
+</script></body></html>
