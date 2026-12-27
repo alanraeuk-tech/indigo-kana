@@ -54,4 +54,4 @@ Single characters are rendered from katakana, because text-to-speech reads は o
 - Stroke data: [KanjiVG](https://kanjivg.tagaini.net), copyright Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Only the stroke paths were extracted. The stroke data in `src/data.json` and `site/index.html` stays under that licence.
 - Voice: [HTS voice tohoku-f01](https://github.com/icn-lab/htsvoice-tohoku-f01), copyright Intelligent Communication Network (Ito-Nose) Laboratory, Tohoku University, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `site/sounds.mp3` was synthesised with it using Open JTalk, then trimmed and levelled.
 
-No licence has been chosen for the rest of the code yet.
+Everything else is under the [MIT licence](LICENSE). It doesn't cover the stroke data or the audio, which keep the licences above.
