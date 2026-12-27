@@ -6,6 +6,8 @@ A hiragana trainer that treats the characters as a system: every stroke has a jo
 
 Plain HTML, CSS and JavaScript. No framework and no runtime dependencies apart from Google Fonts.
 
+Try it at https://alanraeuk-tech.github.io/indigo-kana/
+
 ## Run it
 
     python3 -m http.server -d site
@@ -20,11 +22,14 @@ Progress is kept in the browser's local storage. When it runs as a Claude artifa
 - `src/words.txt`: word list, as kana, usual spelling and meaning.
 - `src/data.json`: generated stroke paths, audio offsets and words.
 - `site/`: the built site.
+- `site/mascot.svg`: the Highland cow, original artwork for this project.
 - `tools/build_site.py`: builds `site/index.html` from `src`.
 - `tools/build_audio.py`: regenerates the audio and `data.json`.
 - `tests/smoke.py`: browser test, including drawing all 71 characters.
 
 ## Change something
+
+Pushing to `main` builds and deploys the site to GitHub Pages.
 
 After editing `src/app.html`:
 
